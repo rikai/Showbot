@@ -15,10 +15,44 @@
     %script{:type => "text/javascript", :src => "/js/d3.layout.cloud.js"}
 
   %body
-    %div{:class => "container_12", :id => "wrap"}
+    #wrap.container_12
+      -if development?
+        .development
+          .banner DEVELOPMENT MODE
+          .banner_push
+      #header
+        %h1.logo
+          %a{:href => '/'}Showbot
+          -# display:none so the heart doesn't briefly show
+          .heart{:style => 'display:none;'}="\<<span>3</span>"
+      .clear
+      %hr.push
     
+      #content      
+        -if cloud_data.empty?
+          %p="No episodes found in that time frame."
+      
+      .footer_push
+    .container_12
+    #footer
+      .container_12 
+        %ul
+          %li.grid_3.push_2
+            %h2 Why
+            %p="The jackals in the 5by5 Chat think they know what the title " +                   |
+              "of the show should be. Showbot passes no judgements. Showbot collects" +           |
+              " the title suggestions from IRC and shows them here. Showbot is here to help."     |
+          %li.grid_3.push_2
+            %h2 Who
+            %p Showbot was created by Jeremy Mack, <a href="http://twitter.com/mutewinter">@mutewinter</a>.
+            %p Showbot also receives love from coders in the 5by5 community on GitHub.
+          %li.grid_3.push_2
+            %h2 Where
+            %p <a href="http://github.com/mutewinter/Showbot">Showbot on GitHub</a>
+            %p <a href="http://5by5.tv/chat">Showbot in IRC</a>
+            %p <a href="http://5by5.tv">5by5.tv</a>
+            
 :javascript
-
   WebFontConfig = {
       google: { families: [ 'Goudy+Bookletter+1911::latin' ] }, 
       fontactive: function(fontFamily, FontDescription) { make_all_clouds(); }
@@ -56,7 +90,7 @@
       w / Math.abs(bounds[0].x - w / 2),
       h / Math.abs(bounds[1].y - h / 2),
       h / Math.abs(bounds[0].y - h / 2)) / 2 : 1;
-    d3.select("#wrap")
+    d3.select("#content")
     .append("svg")
         .attr("width", w)
         .attr("height", h)
@@ -76,7 +110,7 @@
   }
   
   function make_cloud(show, data) {
-    d3.select("#wrap").append("h2")
+    d3.select("#content").append("h2")
       .text(show).attr("class", "show_break");
     layout.words(data).start();
   };
